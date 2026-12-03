@@ -8,7 +8,16 @@ const App = () => {
         <div className='text-center py-5 font-bold bg-[rgba(255,255,255,0.2)] rounded-2xl'>
           <h3 className='text-2xl '>AI CHAT</h3>
         </div >
-
+        <div className='overflow-y-auto my-2  h-70 rounded-2xl [&::-webkit-scrollbar]:hidden'>
+        <h1>hlo</h1> 
+               <h1>hlo</h1>        <h1>hlo</h1>        <h1>hlo</h1>        <h1>hlo</h1>        <h1>hlo</h1>        <h1>hlo</h1>        <h1>hlo</h1>        <h1>hlo</h1>        <h1>hlo</h1>        <h1>hlo</h1> 
+                      <h1>hlo</h1>        <h1>hlo</h1>        <h1>hlo</h1> 
+                             <h1>hlo</h1>        <h1>hlo</h1>        <h1>hlo</h1> 
+                                    <h1>hlo</h1>        <h1>hlo</h1>        <h1>hlo</h1>        <h1>hlo</h1> 
+                                           <h1>hlo</h1> 
+                                                  <h1>hlo</h1>        <h1>hlo</h1> 
+        
+        </div>
         <footer className='absolute bottom-0 py-5 px-4   w-full rounded-2xl '>
           <div className='bg-[rgba(255,255,255,0.2)] flex px-3 py-3.5 rounded-3xl'>
           <input type="text" className='bg-transparent w-full px-2 outline-0'  placeholder='write your message'/>
