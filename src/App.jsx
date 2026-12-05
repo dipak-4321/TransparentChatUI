@@ -11,11 +11,18 @@ const App = () => {
   const [userMsg, setUserMsg] = useState('')
   const [chat, setChat] = useState([])
 
-  
   const submitFun = async (e)=> {
     try {
      e.preventDefault()
-
+     setLoader1(true)
+      setChat((prev)=>[
+        ...prev,
+        {
+        sender : "me",
+        message : userMsg,
+        createdAt :new Date()
+        }
+      ])
      
       const payload = {
       contents: [
@@ -38,7 +45,14 @@ const App = () => {
     
     console.log(data.candidates[0].content.parts[0].text)
          
-
+      setChat((prev)=>[
+        ...prev,
+        {
+        sender : "ai",
+        message : data.candidates[0].content.parts[0].text,
+        createdAt :new Date()
+        }
+      ])
     setUserMsg('')
   }
     catch {
@@ -58,7 +72,6 @@ const App = () => {
           <h3 className='text-2xl  '>🤖 AI CHAT</h3>
         </div >
         <div className='overflow-y-auto my-2  h-70 rounded-2xl [&::-webkit-scrollbar]:hidden'>
-
 
 
         </div>
