@@ -10,7 +10,8 @@ const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:ge
 const App = () => {
   const [userMsg, setUserMsg] = useState('')
   const [chat, setChat] = useState([])
-
+  const [loader1, setLoader1] = useState(false)
+  
   const submitFun = async (e)=> {
     try {
      e.preventDefault()
@@ -72,7 +73,27 @@ const App = () => {
           <h3 className='text-2xl  '>🤖 AI CHAT</h3>
         </div >
         <div className='overflow-y-auto my-2  h-70 rounded-2xl [&::-webkit-scrollbar]:hidden'>
+            {chat.map((item,idx)=>(
+                <div key={idx}>
+                  {item.sender ===  "me" &&
+                    <div className='flex justify-start animate__animated animate__fadeIn'>
+                      <div className='bg-blue-400  w-fit max-w-6/12 px-4 py-2 rounded mx-2 my-1 animate__animated animate__fadeIn'>
+                        {item.message}
+                        
+                      </div>
+                    </div>
+                  }
+                  { item.sender === "ai" &&
+                    <div className='flex justify-end animate__animated animate__fadeIn'>
+                      
+                      <div className='bg-green-400 w-fit max-w-6/12 px-4 py-2 rounded mx-2 my-1 animate__animated animate__fadeIn'>
+                       {item.message}
+                      </div>
+                    </div>
+                  }       
 
+                </div>
+            ))}
 
         </div>
         <footer onSubmit={submitFun} className='absolute bottom-0 py-5 px-4   w-full rounded-2xl '>
