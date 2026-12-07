@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import axios from 'axios';
 import 'animate.css';
+import { Helix } from "ldrs/react";
+import "ldrs/react/Helix.css";
 
-
-const API_KEY = ''
+const API_KEY = 'myapikey'
 const MODEL = "gemini-3.5-flash-lite"; // or check available models in AI Studio
 const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`;
 
@@ -24,6 +25,7 @@ const App = () => {
         createdAt :new Date()
         }
       ])
+          setUserMsg('')
      
       const payload = {
       contents: [
@@ -54,14 +56,14 @@ const App = () => {
         createdAt :new Date()
         }
       ])
-    setUserMsg('')
+
   }
     catch {
 
 
     }
     finally {
-
+      setLoader1(false)
     }
 
   }
@@ -70,7 +72,7 @@ const App = () => {
       <img src="/myfolder/myphoto5.jpg" className='h-screen w-full object-cover fixed top-0 right-0' alt="" />
       <div id='box' className=' h-110 w-8/12 rounded-2xl relative '>
         <div className='text-center py-5 font-bold bg-[rgba(255,255,255,0.2)] rounded-2xl'>
-          <h3 className='text-2xl  '>🤖 AI CHAT</h3>
+          <h3 className='text-2xl text--500 hover:scale-105'>🤖 AI CHAT</h3>
         </div >
         <div className='overflow-y-auto my-2  h-70 rounded-2xl [&::-webkit-scrollbar]:hidden'>
             {chat.map((item,idx)=>(
@@ -94,7 +96,10 @@ const App = () => {
 
                 </div>
             ))}
-
+              {loader1 && <div className='w-full flex justify-end pr-2 items-center'>
+                 <Helix size={20} color="blue" />
+                  <div className='px-2 py-2 bg-[rgba(255,255,255,0.2)] rounded-xl'>typing...</div>
+                   </div> }
         </div>
         <footer onSubmit={submitFun} className='absolute bottom-0 py-5 px-4   w-full rounded-2xl '>
           <form className='bg-[rgba(255,255,255,0.2)] flex px-3 py-3.5 rounded-4xl'>
